@@ -1,3 +1,10 @@
+## [1.9.1](https://github.com/envbee/envbee-nodejs-sdk/compare/v1.9.0...v1.9.1) (2026-08-27)
+
+
+### Bug Fixes
+
+* match variable values to definitions by variable_id when filling environment variables ([#4](https://github.com/envbee/envbee-nodejs-sdk/issues/4)) ([dc479b8](https://github.com/envbee/envbee-nodejs-sdk/commit/dc479b827101e6d6295dd05b78425b265744f4d5))
+
 # [1.9.0](https://github.com/envbee/envbee-nodejs-sdk/compare/v1.8.2...v1.9.0) (2026-05-20)
 
 
