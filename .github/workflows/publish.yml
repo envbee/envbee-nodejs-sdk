@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      expected_version:
+        description: Existing version to publish from its v<version> tag
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -32,6 +38,7 @@ jobs:
 
   release:
     needs: test
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     environment: npm-production
     permissions:
@@ -63,3 +70,39 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx semantic-release
+
+  publish-existing-version:
+    needs: test
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: npm-production
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@v6
+        with:
+          ref: v${{ inputs.expected_version }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24.10.0'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify release version
+        env:
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+        run: |
+          test "$(node -p \"require('./package.json').version\")" = "$EXPECTED_VERSION"
+          if npm view "envbee-sdk@$EXPECTED_VERSION" version >/dev/null 2>&1; then
+            echo "envbee-sdk@$EXPECTED_VERSION is already published to npm."
+            exit 1
+          fi
+
+      - name: Publish existing version to npm
+        run: npm publish

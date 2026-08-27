@@ -172,8 +172,8 @@ test("envbee-init - Get all variable values", async function (t) {
       Promise.resolve({
         metadata: { limit: 2, offset: 0, total: 2 },
         data: [
-          { id: 1, variable_id: 1, content: { value: "Value1" } },
-          { id: 2, variable_id: 2, content: { value: true } }
+          { id: 101, variable_id: 1, content: { value: "Value1" } },
+          { id: 202, variable_id: 2, content: { value: true } }
         ]
       })
   });
@@ -403,8 +403,8 @@ test.serial("envbee-init - Fill env vars", async function (t) {
           Promise.resolve({
             metadata: { limit: 2, offset: 0, total: 2 },
             data: [
-              { id: 1, variable_id: 1, content: { value: "Value1" } },
-              { id: 2, variable_id: 2, content: { value: true } }
+              { id: 101, variable_id: 1, content: { value: "Value1" } },
+              { id: 202, variable_id: 2, content: { value: true } }
             ]
           })
       };
